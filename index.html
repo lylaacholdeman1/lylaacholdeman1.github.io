@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lylaac Holdeman | Mechanical Engineering Portfolio — Texas A&amp;M '29</title>
+  <meta name="description" content="Mechanical Engineering Project Portfolio of Lylaac Holdeman, Sophomore at Texas A&M University (Class of 2029, GPA 4.00/4.00). Focus: Defense, Robotics, and Product Design." />
+
+  <!-- Google Fonts: Archivo & Source Sans 3 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            aggie: {
+              DEFAULT: '#500000',
+              light: '#732F2F',
+              dark: '#380000',
+              soft: '#FBF5F5',
+              accent: '#d44d5c',
+              accentHover: '#b83b4a',
+            }
+          },
+          fontFamily: {
+            sans: ['Source Sans 3', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['Source Sans 3', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle Engineering Blueprint Grid Pattern */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(80, 0, 0, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(80, 0, 0, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .dark .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(212, 77, 92, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 77, 92, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Custom subtle scrollbar inside modals */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    /* Lightbox zoom & pan cursor states */
+    .lightbox-stage {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .cursor-zoom-in { cursor: zoom-in; }
+    .cursor-grab { cursor: grab; }
+    .cursor-grabbing { cursor: grabbing; }
+  </style>
+
+  <style id="restyle">
+    :root{--paper:#eef0ef;--sheet:#fbfcfb;--ink:#17202a;--soft:#4d5965;--rule:#b9c0c4;--maroon:#500000;--mark:#500000}
+    .dark{--paper:#12171d;--sheet:#1a2129;--ink:#e8ecee;--soft:#a9b4bd;--rule:#37424d;--mark:#e58a93}
+    html body{background:var(--paper);color:var(--ink);font-size:17px}
+    body h1,body h2,body h3{font-family:Archivo,sans-serif;color:var(--ink);font-stretch:112%}
+    body *:not(.rounded-full.w-1\.5){border-radius:2px!important}
+    body *{box-shadow:none!important;letter-spacing:normal!important;text-transform:none!important}
+    :focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+    body header{background:var(--sheet);border-bottom:1px solid var(--ink);backdrop-filter:none}
+
+    /* Hero: one solid maroon field, oversized name */
+    body #top{background:#500000;border-bottom:8px solid var(--ink);background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:40px 40px}
+    #top>.absolute{display:none}
+    #top .max-w-4xl{max-width:none}
+    body #top h1{color:#fff;font-size:clamp(2.7rem,9.5vw,7.25rem);font-stretch:72%;font-weight:800;line-height:.92}
+    body #top p{color:#f6eaea}
+    body #top h1+p{font-size:1.5rem;font-weight:600;border-top:1px solid #ffffff66;padding-top:1rem;margin-top:1.25rem}
+    body #top .rounded-full{background:none;padding:0;color:#e9cfcf;font-size:1rem;font-weight:500}
+    body #top a{background:#fff;color:#500000;border:1px solid #fff}
+    body #top a+a{background:transparent;color:#fff}
+
+    /* Section headings */
+    #projects h2,#about h2{font-size:clamp(2rem,4.5vw,3.25rem);font-stretch:80%;line-height:1}
+    #projects span.uppercase,#about .mb-10>span,#contact span.uppercase{color:var(--soft);font-weight:500;font-size:1rem}
+    #projects>div:first-child{border-bottom:2px solid var(--ink);padding-bottom:1.25rem;margin-bottom:0}
+    body [role=tablist]{background:none;padding:0;gap:1.25rem}
+    body .filter-tab{background:none;padding:.25rem 0;border-bottom:3px solid transparent;border-radius:0!important;color:var(--soft)}
+    body .filter-tab.shadow-sm{color:var(--ink);border-color:var(--mark)}
+
+    /* Projects: ruled rows instead of a card grid */
+    body #projectsGrid{display:block}
+    body #projectsGrid article{display:grid;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0!important;padding:2rem 0;column-gap:2.5rem}
+    #projectsGrid article>div:first-child{display:contents}
+    #projectsGrid article>div:first-child>div:first-child{height:15rem;background:var(--sheet);border:1px solid var(--rule)}
+    #projectsGrid article>div:first-child>div:last-child{padding:1rem 0 .5rem}
+    #projectsGrid article>div:last-child{padding:0}
+    #projectsGrid h3{font-size:1.6rem;line-height:1.15;max-width:32ch}
+    #projectsGrid article:hover h3{text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:5px}
+    #projectsGrid p{font-size:1.05rem;color:var(--soft);max-width:65ch}
+    #projectsGrid .font-mono.justify-between{justify-content:flex-start;flex-wrap:wrap;column-gap:1.5rem;font-size:.9rem}
+    #projectsGrid .truncate{white-space:normal}
+    #projectsGrid article>div:last-child>.flex-wrap{column-gap:1.25rem}
+    #projectsGrid article>div:last-child>.flex-wrap span{background:none;padding:0;font-size:.9rem;border-bottom:1px solid var(--rule)}
+    #projectsGrid article>div:last-child>div:last-child{border:0;padding:0;font-size:1rem}
+    @media(min-width:768px){
+      body #projectsGrid article{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr}
+      #projectsGrid article>div:first-child>div:first-child{grid-column:1;grid-row:1/span 2;height:100%;min-height:17rem}
+      #projectsGrid article>div:first-child>div:last-child{grid-column:2;grid-row:1;padding-top:0}
+      #projectsGrid article>div:last-child{grid-column:2;grid-row:2;align-self:start}
+    }
+
+    /* About: open columns and parts-list rows instead of boxes and pills */
+    body #about{background:var(--sheet);border-color:var(--rule)}
+    body #about .lg\:col-span-6>div{background:none;border:0;border-top:2px solid var(--ink);border-radius:0!important;padding:1.25rem 0 0}
+    #about h3,#about h4{font-family:Archivo,sans-serif;font-size:1.15rem;color:var(--ink)}
+    #about p{font-size:1.05rem}
+    body #about .flex-wrap{display:block;columns:2 13rem;column-gap:2rem}
+    body #about .flex-wrap>span{display:block;break-inside:avoid;background:none;border:0;border-bottom:1px solid var(--rule);padding:.45rem 0;font-size:.98rem;font-weight:500}
+    body #about .border-dashed{border-bottom-style:dashed;font-style:italic;color:var(--soft)}
+
+    body #about a,body #contact a[href^=mailto]{background:var(--maroon);color:#fff}
+    body #contact>div{background:none;border:0;border-top:2px solid var(--ink);border-radius:0!important;padding:2rem 0 0}
+    body #contact h2{font-size:2.5rem;font-stretch:80%}
+    body footer{background:var(--paper);border-color:var(--rule)}
+    body footer div{text-align:left;font-size:.9rem}
+
+    /* Project dialog */
+    body #projectModal>div{background:var(--sheet);border:1px solid var(--ink)}
+    #modalMetricsGrid>div{background:none;border:0;border-top:2px solid var(--ink);border-radius:0!important;padding:.5rem 0}
+    #modalMetricsGrid>div>div:first-child{font-family:Archivo,sans-serif;font-size:1.35rem;color:var(--mark)}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-aggie selection:text-white dark:selection:bg-aggie-accent transition-colors duration-200">
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / Name -->
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-aggie dark:bg-aggie-accent text-white flex items-center justify-center font-mono font-bold text-sm tracking-tight shadow-sm group-hover:opacity-90 transition-opacity">
+            LH
+          </div>
+          <div class="leading-tight">
+            <span class="block font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">Lylaac Holdeman</span>
+            <span class="block text-[11px] font-mono text-aggie dark:text-aggie-accent uppercase tracking-wider font-medium">TAMU MEEN '29</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 ml-auto mr-3 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#projects" class="hover:text-aggie dark:hover:text-aggie-accent transition-colors">Projects</a>
+          <a href="#about" class="hover:text-aggie dark:hover:text-aggie-accent transition-colors">About &amp; Skills</a>
+          <a href="#contact" class="hover:text-aggie dark:hover:text-aggie-accent transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- Light/Dark Mode Toggle -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="Toggle Light/Dark Mode"
+            class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About &amp; Skills</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden blueprint-grid border-b border-slate-200 dark:border-slate-800">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-slate-50/45 to-slate-50 dark:via-slate-950/55 dark:to-slate-950 pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="max-w-4xl">
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-aggie text-white dark:bg-aggie-accent shadow-sm mb-5">
+          <span>Texas A&amp;M University &bull; Mechanical Engineering '29 &bull; GPA 4.00</span>
+        </div>
+
+        <!-- Name & Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Lylaac Holdeman
+        </h1>
+
+        <!-- Sub-headline Tags -->
+        <p class="mt-3 text-base sm:text-xl font-mono font-semibold text-aggie dark:text-aggie-accent tracking-tight">
+          Defense &bull; Robotics &bull; Product Design
+        </p>
+
+        <!-- Exact Bio Paragraph -->
+        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+          Sophomore mechanical engineering student proficient in mechanical design, analytical modeling (Python, SolidWorks, Inventor), and Design for Manufacturing (DFM). Experienced in building robotic mechanisms, leading kinematics and statics analyses, and iterating hardware from CAD to physical testing.
+        </p>
+
+        <!-- Hero CTA Buttons -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-aggie dark:bg-aggie-accent text-white font-semibold text-sm shadow-md hover:bg-aggie-light dark:hover:bg-aggie-accentHover transition-all active:scale-95"
+          >
+            Explore Projects
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+
+          <a
+            href="#about"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:border-aggie dark:hover:border-aggie-accent transition-colors shadow-sm"
+          >
+            About &amp; Contact
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE PROJECTS SECTION ==================== -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <!-- Section Header & Filter Tabs -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-aggie dark:text-aggie-accent">Selected Engineering Work</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Engineering Projects
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          Select any project to inspect high-resolution zoomable galleries, embedded videos, and technical reports.
+        </p>
+      </div>
+
+      <!-- Filter Tabs: All (5), Ongoing, Completed -->
+      <div class="inline-flex p-1 rounded-xl bg-slate-200/75 dark:bg-slate-800/80 self-start sm:self-auto" role="tablist" aria-label="Filter projects">
+        <button
+          type="button"
+          data-filter="all"
+          class="filter-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-aggie dark:text-white shadow-sm"
+        >
+          All <span id="count-all" class="ml-1 font-mono text-[11px] opacity-75"></span>
+        </button>
+        <button
+          type="button"
+          data-filter="ongoing"
+          class="filter-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+        >
+          Ongoing <span id="count-ongoing" class="ml-1 font-mono text-[11px] opacity-75"></span>
+        </button>
+        <button
+          type="button"
+          data-filter="completed"
+          class="filter-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+        >
+          Completed <span id="count-completed" class="ml-1 font-mono text-[11px] opacity-75"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic Project Cards Grid -->
+    <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ==================== ABOUT ME, EDUCATION & SKILLS SECTION ==================== -->
+  <section id="about" class="bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-aggie dark:text-aggie-accent">Background &amp; Toolkit</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          About Me, Education &amp; Skills
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT COLUMN: About & Education -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="p-6 sm:p-7 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">About &amp; Education</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              I am pursuing a <strong class="text-slate-900 dark:text-white font-semibold">B.S. in Mechanical Engineering</strong> with a <strong class="text-slate-900 dark:text-white font-semibold">Minor in Mathematics</strong> at Texas A&amp;M University (Class of 2029, <strong class="text-slate-900 dark:text-white font-semibold">4.00/4.00 GPA</strong>). I am a member of the <strong class="text-slate-900 dark:text-white font-semibold">Craig and Galen Brown Engineering Honors Program</strong> and the <strong class="text-slate-900 dark:text-white font-semibold">Zachry Leadership Program</strong> (Holistic Leadership in Engineering Certificate).
+            </p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Beyond robotics and rocketry, I contribute to <strong class="text-slate-900 dark:text-white font-semibold">Engineers Without Borders (TAMU)</strong> on the Monitor &amp; Eval Team and Logistics Committee—finalizing road and drainage designs for Villa Verde and initiating implementation in neighboring Juan Guzm&aacute;n, Dominican Republic. I also serve on the Internal Relations Committee for <strong class="text-slate-900 dark:text-white font-semibold">MEEN Girls</strong> and previously mentored first-generation students as a <strong class="text-slate-900 dark:text-white font-semibold">Virtual Python Bootcamp Peer Mentor</strong>.
+            </p>
+
+            <!-- ONLY Download Resume Button on the entire page -->
+            <div class="mt-6">
+              <a
+                href="docs/lylaac-holdeman-resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-aggie dark:bg-aggie-accent text-white font-semibold text-sm shadow-md hover:bg-aggie-light dark:hover:bg-aggie-accentHover transition-all active:scale-95"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Download Resume (PDF)
+              </a>
+            </div>
+          </div>
+
+          <!-- Relevant Coursework -->
+          <div class="p-6 rounded-2xl bg-aggie-soft dark:bg-slate-900 border border-aggie/15 dark:border-slate-800 space-y-5">
+            <div>
+              <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent mb-3">
+                Completed Coursework
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">MEEN 225 Engineering Mechanics</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">MEEN 223 Honors Materials &amp; Manufacturing</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">MATH 308 Differential Equations</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">ENGR 216/217 Mechanics &amp; E&amp;M Labs</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-aggie/10 dark:border-slate-800">
+              <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">
+                In Progress (Spring 2027)
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-dashed border-slate-300 dark:border-slate-700">MEEN 210 Geometric Modeling</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-dashed border-slate-300 dark:border-slate-700">MEEN 305 Solid Mechanics</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-dashed border-slate-300 dark:border-slate-700">MEEN 315 Thermodynamics</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border border-dashed border-slate-300 dark:border-slate-700">MATH 304 Linear Algebra</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: 3 Technical Skills Cards -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Card 1: CAD & Mechanical Design -->
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent mb-3.5">
+              CAD &amp; Mechanical Design
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">SolidWorks</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">Autodesk Inventor</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">AutoCAD</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Revit</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">2D Technical Drafting &amp; GD&amp;T</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">DFM &amp; Rapid Prototyping</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Coding & Engineering Analysis -->
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent mb-3.5">
+              Coding &amp; Engineering Analysis
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">Python (NumPy &amp; Matplotlib)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">R (Statistical Analysis)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">OpenRocket Simulation</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Statics &amp; Linkage Kinematics</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">CNC Process Planning</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Languages & Core Strengths -->
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent mb-3.5">
+              Languages &amp; Core Strengths
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">English (Fluent)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">Hebrew (Fluent)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Project &amp; Team Leadership</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Failure Analysis</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Technical Documentation</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Excel (Data Analysis)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Cross-Functional Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & MINIMAL FOOTER ==================== -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-aggie dark:text-aggie-accent">Get in Touch</span>
+        <h2 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Let's Connect</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Open to mechanical engineering internship opportunities in defense, robotics, and product design.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="mailto:lylaacholdeman@gmail.com"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-aggie dark:bg-aggie-accent text-white font-semibold text-sm hover:bg-aggie-light dark:hover:bg-aggie-accentHover transition-colors shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          lylaacholdeman@gmail.com
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/lylaac-holdeman"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:border-aggie dark:hover:border-aggie-accent transition-colors"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 text-center text-xs text-slate-500 dark:text-slate-400 font-mono">
+      &copy; 2026 Lylaac Holdeman &bull; Texas A&amp;M University Mechanical Engineering
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto custom-scroll rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-20 flex items-start justify-between gap-4 px-6 py-5 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalBadgeContainer"></span>
+            <span id="modalDate" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
+            <span class="text-slate-300 dark:text-slate-700">&bull;</span>
+            <span id="modalOrg" class="text-xs font-medium text-slate-600 dark:text-slate-300"></span>
+          </div>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+          <div class="mt-2">
+            <span id="modalRole" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-aggie-soft dark:bg-aggie-accent/15 text-aggie dark:text-aggie-accent border border-aggie/20 dark:border-aggie-accent/30"></span>
+          </div>
+        </div>
+        <button
+          id="closeProjectModalBtn"
+          type="button"
+          aria-label="Close project details"
+          class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-7">
+        <!-- 1. Media Gallery Viewer with Zoom Button & Prev/Next -->
+        <div id="modalGallerySection" class="space-y-3">
+          <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+            <div class="relative w-full h-64 sm:h-80 flex items-center justify-center bg-slate-100 dark:bg-slate-950 group">
+              <div id="modalMainImageContainer" class="w-full h-full flex items-center justify-center"></div>
+
+              <!-- Prev / Next Gallery Arrows -->
+              <button
+                id="galleryPrevBtn"
+                type="button"
+                aria-label="Previous image"
+                class="hidden absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white shadow-md backdrop-blur-sm transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                id="galleryNextBtn"
+                type="button"
+                aria-label="Next image"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white shadow-md backdrop-blur-sm transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <!-- Prominent Zoom / Inspect Button -->
+              <button
+                id="openLightboxBtn"
+                type="button"
+                class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/80 hover:bg-aggie dark:hover:bg-aggie-accent text-white text-xs font-semibold backdrop-blur-sm shadow-md transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m3-3h-6" />
+                </svg>
+                Zoom / Inspect
+              </button>
+            </div>
+
+            <!-- Caption Bar -->
+            <div class="px-4 py-2.5 flex items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80">
+              <p id="modalImageCaption" class="text-xs font-mono text-slate-600 dark:text-slate-400"></p>
+              <span id="modalImageCounter" class="text-[11px] font-mono text-slate-400 shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- Clickable Thumbnail Strip -->
+          <div id="modalThumbnails" class="hidden flex gap-2.5 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- 2. Embedded YouTube Video Player (only shown when videos exist) -->
+        <div id="modalVideoSection" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              Video Demonstration
+            </h4>
+            <div id="modalVideoTabs" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-black shadow-sm">
+            <iframe
+              id="modalVideoIframe"
+              class="w-full h-full"
+              src=""
+              title="Project Video"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <p id="modalVideoCaption" class="font-mono text-slate-600 dark:text-slate-400"></p>
+            <a
+              id="modalVideoExternalLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-semibold text-aggie dark:text-aggie-accent hover:underline shrink-0"
+            >
+              Open on YouTube &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Key Engineering Metrics (Dynamically omitted if metrics is empty) -->
+        <div id="modalMetricsSection" class="hidden">
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent mb-2.5">Key Engineering Metrics</h4>
+          <div id="modalMetricsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- 4. Project Overview -->
+        <div>
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent mb-1.5">Project Overview</h4>
+          <p id="modalOverview" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <!-- 5. My Role & Technical Contributions -->
+        <div>
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent mb-2">My Role &amp; Technical Contributions</h4>
+          <ul id="modalContributions" class="space-y-2.5"></ul>
+        </div>
+
+        <!-- 6. Deliverables & Reports (only shown when reports array is non-empty) -->
+        <div id="modalReportsSection" class="hidden">
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-aggie dark:text-aggie-accent mb-2.5">Deliverables &amp; Reports</h4>
+          <div id="modalReportsContainer" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <!-- 7. Technical Skills & Tools -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Technical Skills &amp; Tools</h4>
+          <div id="modalSkills" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN INTERACTIVE IMAGE ZOOM LIGHTBOX ==================== -->
+  <div
+    id="imageLightbox"
+    class="fixed inset-0 z-[60] hidden flex-col bg-slate-950/95 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image Zoom Lightbox"
+  >
+    <!-- Top Controls Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-slate-900/90 border-b border-slate-800 text-white z-20">
+      <div class="flex items-center gap-3">
+        <span id="lightboxCounter" class="text-xs font-mono text-slate-300 bg-slate-800 px-2.5 py-1 rounded-md">1 / 1</span>
+        <span class="hidden sm:inline text-xs text-slate-400">Scroll or double-click to zoom &bull; Drag to pan</span>
+      </div>
+
+      <!-- Zoom & Navigation Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="lbPrevBtn" type="button" aria-label="Previous image" class="hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition-colors" title="Previous Image">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button id="lbNextBtn" type="button" aria-label="Next image" class="hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition-colors" title="Next Image">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <div class="h-5 w-px bg-slate-700 mx-1 hidden sm:block"></div>
+
+        <button id="lbZoomOutBtn" type="button" aria-label="Zoom out" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-mono text-sm font-bold" title="Zoom Out">&minus;</button>
+        <span id="lbZoomPercent" class="min-w-[52px] text-center font-mono text-xs font-semibold text-slate-200">100%</span>
+        <button id="lbZoomInBtn" type="button" aria-label="Zoom in" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-mono text-sm font-bold" title="Zoom In">+</button>
+        <button id="lbResetBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-mono text-xs font-semibold" title="Reset Zoom (1:1)">1:1</button>
+
+        <button id="lbCloseBtn" type="button" aria-label="Close lightbox" class="ml-2 p-2 rounded-lg bg-aggie hover:bg-aggie-light text-white transition-colors" title="Close (Esc)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Pan & Zoom Stage -->
+    <div id="lightboxStage" class="lightbox-stage relative flex-1 overflow-hidden flex items-center justify-center p-4">
+      <img
+        id="lightboxImg"
+        src=""
+        alt=""
+        draggable="false"
+        class="max-w-full max-h-full object-contain transition-transform duration-100 ease-out"
+      />
+    </div>
+
+    <!-- Bottom Caption Bar -->
+    <div class="px-4 sm:px-6 py-3 bg-slate-900/90 border-t border-slate-800 text-center z-20">
+      <p id="lightboxCaption" class="text-xs sm:text-sm font-mono text-slate-300 max-w-4xl mx-auto"></p>
+    </div>
+  </div>
+
+  <!-- ==================== PORTFOLIO DATA & INTERACTIVE SCRIPT ==================== -->
+  <script>
+    // ==================== PROJECTS DATA ====================
+    const PROJECTS = [
+      {
+        id: "blnc-rover",
+        title: "BLNC Self-Balancing Rover (TURTLE Robotics)",
+        status: "ongoing",
+        date: "Sept 2026 – Present",
+        organization: "TURTLE Robotics • Texas A&M University",
+        role: "Mechanical Design Engineer",
+        coverImage: "images/blnc-rover-real.png",
+        summary: "Inverted-pendulum autonomous rover ('Meatloaf' V2) designed to transport variable-mass payloads across varied terrain, featuring e-stop fail-safe safety struts.",
+        gallery: [
+          {
+            src: "images/blnc-rover-real.png",
+            caption: "Physical build of the V2 BLNC self-balancing rover ('Meatloaf')"
+          },
+          {
+            src: "images/blnc-rover.png",
+            caption: "V2 rover chassis, arm assembly, and 25.7:1 dual-stage drivetrain CAD"
+          },
+          {
+            src: "images/blnc-safety-struts.png",
+            caption: "Fail-safe mechanical safety strut concept"
+          }
+        ],
+        metrics: [
+          { value: "15 kg", label: "V2 Rover Mass (w/ Payload)" },
+          { value: "3 kg", label: "Max Variable Payload" },
+          { value: "25.7:1", label: "Drivetrain Gear Reduction" },
+          { value: "70 cm", label: "Chassis Width & Arm Length" }
+        ],
+        overview: "BLNC ('Meatloaf' V2) is an inverted-pendulum, self-balancing autonomous rover built to transport variable-mass sensitive payloads across varied terrain by actively shifting its center of gravity (CoG) to maintain dynamic equilibrium.",
+        contributions: [
+          "Conceived and designed a fail-safe mechanical safety strut deployment integrated with an emergency stop to prevent tipping and protect mechanism from impact damage.",
+          "Coordinated closely with the controls team to update tolerancing of the shoulder, grip, and wheel mount within strict spatial constraints.",
+          "Designing SolidWorks 3D mechanical components for the V2 chassis upgrade, transitioning high-load components toward fabricated metal versions and tighter tolerances.",
+          "Ongoing next phase: iterating the passive fail-safe design into motorized retractable safety struts for autonomous self-balancing and payload manipulation."
+        ],
+        skills: ["SolidWorks", "Mechanism Design", "Tolerance Stack-Up", "Fail-Safe Mechanical Systems", "Robotics Integration", "DFM"]
+      },
+      {
+        id: "meen225-aircraft",
+        title: "Light Aircraft Weight, Balance & Retractable Landing Gear",
+        status: "completed",
+        date: "Oct 2026 – Nov 2026",
+        organization: "MEEN 225: Engineering Mechanics • Texas A&M University",
+        role: "Project Lead & Landing Gear Mechanism Analyst (Part B)",
+        coverImage: "images/meen225-plane.jpeg",
+        summary: "Static equilibrium, retractable landing gear kinematics via a Python 9×9 matrix solver, SolidWorks CAD verification, and 1:40 scale physical testing of a light four-seat aircraft.",
+        gallery: [
+          {
+            src: "images/meen225-plane.jpeg",
+            caption: "Physical 1:40 scale 3D-printed light aircraft model used for equilibrium and tipping verification"
+          },
+          {
+            src: "images/meen225-landing-gear.png",
+            caption: "SolidWorks landing gear mechanism: fully deployed (0°, left) vs. retracted (60°, right)"
+          },
+          {
+            src: "images/meen225-actuator-plot.png",
+            caption: "Python Matplotlib sweep of in-flight actuator force and length across 0°–60° leg retraction"
+          },
+          {
+            src: "images/meen225-scale-model.jpg",
+            caption: "Experimental three-scale setup measuring wheel reaction forces and tipping thresholds"
+          }
+        ],
+        videos: [
+          {
+            title: "MEEN 225 Project Demo & Experimental Walkthrough",
+            youtubeId: "7i4s0brdEds",
+            caption: "Experimental walkthrough of the 1:40 scale aircraft equilibrium tests and landing gear analysis."
+          }
+        ],
+        metrics: [
+          { value: "14.75 kN", label: "Parked Actuator Compression" },
+          { value: "1.25 kN", label: "Peak In-Flight Tension (20°)" },
+          { value: "< 0.1 mm", label: "Analytical vs. CAD Knee Match" },
+          { value: "9 × 9", label: "Python Matrix Equilibrium Solver" }
+        ],
+        overview: "Comprehensive static equilibrium, structural mechanics, CAD, and 1:40 scale experimental investigation of a light four-seat aircraft. Evaluated six loading cases against weight and center of gravity (CoG) limits, analyzed the retractable main landing gear linkage through its full 60° retraction stroke, and calculated wing cantilever shear and bending envelopes.",
+        contributions: [
+          "Served as Project Lead, coordinating analytical modeling, CAD verification, and final engineering conclusions and recommendations.",
+          "Completed Part B (retractable landing gear mechanism): determined exact knee-joint geometry via circle-intersection analysis, matching the SolidWorks assembly within 0.1 mm.",
+          "Formulated and solved a 9-unknown, 9-equation linear static equilibrium system in Python (NumPy) across 0°–60° leg rotation in 5° increments, plotting actuator force and stroke length in Matplotlib.",
+          "Demonstrated that parked compression (14.749 kN, ~12× the 1.254 kN in-flight peak at 20°) governs actuator and pin sizing.",
+          "Quantified simplification limits: neglecting brace link weights introduces <0.7% error parked, but 7–11% error in flight, validating the two-force assumption only on the ground.",
+          "Synthesized error analysis showing why a ~2 mm center of gravity (CoG) offset on the 40 mm scaled wheelbase drove nose-wheel fraction deviations in physical testing."
+        ],
+        reports: [
+          {
+            label: "Full MEEN 225 Technical Report (PDF)",
+            url: "docs/meen225-report.pdf"
+          }
+        ],
+        skills: ["Python (NumPy & Matplotlib)", "Static Equilibrium & Linkages", "SolidWorks Verification", "Project Leadership", "Experimental Error Analysis", "Technical Reporting"]
+      },
+      {
+        id: "ignitors-rocketry",
+        title: "Iterative Model Rocketry & IREC Structures",
+        status: "completed",
+        date: "Sept 2025 – May 2026",
+        organization: "Ignitors Rocketry • Texas A&M University",
+        role: "Structural Engineer",
+        coverImage: "images/rocket-gen1-photo.jpg",
+        summary: "Three-generation design-build-test rocketry progression advancing apogee from 50 m to ~400 m, alongside structural CAD and assembly for Ignitors' IREC competition rocket.",
+        gallery: [
+          {
+            src: "images/rocket-gen1-photo.jpg",
+            caption: "Generation 1 Rocket — baseline flight test diagnosing center of pressure (CoP) vs. center of gravity (CoG) stability"
+          },
+          {
+            src: "images/rocket-gen2-photo.jpg",
+            caption: "Generation 2 Rocket — 10-inch airframe achieving stable flight and analyzing crosswind weathercocking"
+          },
+          {
+            src: "images/rocket-gen3-photo.jpg",
+            caption: "Generation 3 Rocket — handcrafted 9-inch airframe engineered for 400 m apogee and feather payload"
+          },
+          {
+            src: "images/rocket-gen3-openrocket.png",
+            caption: "Generation 3 OpenRocket design profile (53 g mass, 1.34-caliber stability margin, 401 m simulated apogee)"
+          }
+        ],
+        videos: [
+          {
+            title: "Gen 1 Launch",
+            youtubeId: "zAz5FPxQ680",
+            caption: "Gen 1 flight test: rapid pitching diagnosed as center of pressure (CoP) ahead of center of gravity (CoG)."
+          },
+          {
+            title: "Gen 2 Launch",
+            youtubeId: "kQd419YrYjM",
+            caption: "Gen 2 flight test: stable ascent under 10-inch constraint; lateral lean traced to crosswind weathercocking."
+          },
+          {
+            title: "Gen 3 Launch",
+            youtubeId: "L9aTP3vuN0Q",
+            caption: "Gen 3 flight test: ~400 m apogee achieved on C6-5 motor; recovery drift identified need for dual-deployment."
+          }
+        ],
+        metrics: [
+          { value: "50 → 400 m", label: "Iterative Apogee Gain (8×)" },
+          { value: "1.34 cal", label: "Gen 3 Stability Margin" },
+          { value: "3 Flights", label: "Design-Build-Test Cycles" },
+          { value: "125 m/s", label: "Gen 3 Peak Velocity" }
+        ],
+        overview: "Hands-on iterative aerospace hardware progression through Texas A&M Ignitors Rocketry, advancing from an unassisted baseline build to a constrained 9-inch, 400 m apogee payload rocket alongside structural contributions to the team's International Rocket Engineering Competition (IREC) high-powered vehicle.",
+        contributions: [
+          "Generation 1 (Baseline Diagnosis): Built and launched an initial test vehicle; post-flight analysis traced rapid flipping to aerodynamic instability caused by the center of pressure (CoP) sitting ahead of the center of gravity (CoG).",
+          "Generation 2 (Stability Tuning): Redesigned within a 10-inch length cap, shifting the center of gravity (CoG) forward to achieve stable flight and identifying lateral trajectory lean as crosswind weathercocking.",
+          "Generation 3 (High-Apogee Payload Optimization): Handcrafted all non-nosecone components within a 9-inch envelope, achieving a 1.34-caliber stability margin (center of gravity (CoG) at 4.367 in, center of pressure (CoP) at 5.676 in) and ~400 m apogee; recommended dual-parachute deployment to prevent downrange drift.",
+          "IREC Team: Designed structural CAD parts and collaborated on physical assembly of Ignitors' competition high-powered rocket."
+        ],
+        reports: [
+          {
+            label: "Ignitors IREC Report (PDF)",
+            url: "docs/rocket-IREC-report.pdf"
+          }
+        ],
+        skills: ["Aerodynamic Stability (CoG / CoP)", "OpenRocket Simulation", "SolidWorks CAD", "Iterative Prototyping", "Flight Failure Analysis", "Hands-On Fabrication"]
+      },
+      {
+        id: "meen223-geneva-wheel",
+        title: "17-4 PH Geneva Indexing Wheel: Materials, CNC & Metal AM",
+        status: "completed",
+        date: "Oct 2026 – Dec 2026",
+        organization: "MEEN 223: Honors Materials & Manufacturing • Texas A&M University",
+        role: "Materials & Manufacturing Analyst (Team #2)",
+        coverImage: "images/meen223-geneva-wheel.png",
+        summary: "Three-part honors materials and manufacturing study evaluating alloy families, crystalline vs. amorphous structures, CNC machining feasibility, and metal AM trade-offs.",
+        gallery: [
+          {
+            src: "images/meen223-geneva-wheel.png",
+            caption: "Eight-slot 17-4 PH stainless steel Geneva indexing wheel for high-cycle rotary automation"
+          },
+          {
+            src: "images/meen223-nitriding-graph.png",
+            caption: "Team Part 1 gas-nitriding temperature vs. time diffusion profile for surface wear hardening"
+          }
+        ],
+        metrics: [
+          { value: "3 Parts", label: "Materials, CNC & Metal AM" },
+          { value: "Fe / Al / Ti", label: "Alloy & Structure Trade Study" },
+          { value: "3 AM Methods", label: "LPBF vs. DED vs. Metal FDM" },
+          { value: "20,000 / yr", label: "Target Production Volume" }
+        ],
+        overview: "Three-part honors materials science and manufacturing engineering study evaluating an eight-slot Geneva indexing wheel for a high-cycle beverage automation line. Assessed material families, crystalline structures, alloy strengthening, CNC machining feasibility, and metal additive manufacturing (AM) trade-offs from prototyping through mass production.",
+        contributions: [
+          "Part 1 — Material Families, Microstructure & Alloy Selection: Evaluated pure Al, Fe, and Ti families under unlubricated cyclic sliding and hot steam sanitation, identifying iron-based alloys as the strongest baseline for stiffness, wear resistance, and fatigue life. Compared single-crystalline, polycrystalline, and amorphous metallic structures—demonstrating why isotropic polycrystalline metals resist slot deflection and crack propagation better than brittle amorphous shear bands or costly single crystals—and assessed alloying trade-offs across AA 7075-T6, AISI 4140, and Ti-6Al-4V.",
+          "Part 2 — CNC Machining Feasibility & Machine Limits: Analyzed high-productivity carbide slotting on a Tormach 770MX CNC mill, showing that spindle speed rather than X-Y feed rate limits cycle performance and confirming that adjusted cutting speeds and power demand operate safely within tool and spindle envelopes.",
+          "Part 3 — Metal Additive Manufacturing Evaluation & Build Planning: Compared Directed Energy Deposition (DED), Metal FDM, and Laser Powder Bed Fusion (LPBF) across layer mechanics, resolution, anisotropy, sintering shrinkage, and thermal distortion trends in 17-4 PH stainless steel. Recommended LPBF for accurate, near-full-density replacement wheels paired with mandatory stress-relief, solution annealing/aging, and finish CNC machining to manage residual stresses and rough slot walls, and modeled effective single-wheel print times on an EOS M 290."
+        ],
+        reports: [
+          { label: "Part 1: Material Selection Report (PDF)", url: "docs/meen223-part1.pdf" },
+          { label: "Part 2: CNC Machining & Process Planning (PDF)", url: "docs/meen223-part2.pdf" },
+          { label: "Part 3: Metal Additive Manufacturing & Process Selection (PDF)", url: "docs/meen223-part3.pdf" }
+        ],
+        skills: ["Metallic Property Analysis", "Crystal & Amorphous Structures", "Alloy & Microstructure Selection", "Metal AM Trade-Offs (LPBF / DED / FDM)", "Heat Treatment & Post-Processing", "CNC Feasibility & DFM"]
+      },
+      {
+        id: "cad-prototyping-showcase",
+        title: "CAD Assemblies, Technical Drafting & Rapid Prototyping Showcase",
+        status: "completed",
+        date: "2021 – 2024",
+        organization: "Autodesk Inventor & Engineering Design Portfolio",
+        role: "CAD Designer & Prototyper",
+        coverImage: "images/cad-coupler-exploded.png",
+        summary: "Multi-part Autodesk Inventor assemblies, 7-sheet ANSI-style engineering drawings with exploded BOMs, truss bridge load testing, and FDM 3D-printed prototypes.",
+        gallery: [
+          {
+            src: "images/cad-coupler-exploded.png",
+            caption: "7-sheet Shaft Coupler Assembly: exploded view, BOM, section views, keyways, and 10-24 UNC fasteners"
+          },
+          {
+            src: "images/cad-bridge-test.png",
+            caption: "Truss Bridge Project: Inventor structural deflection simulation validated with physical load-rig testing"
+          },
+          {
+            src: "images/cad-tardis-combined.png",
+            caption: "Multi-part TARDIS enclosure: 3D-printed physical prototype paired with Inventor assembly drawings"
+          },
+          {
+            src: "images/cad-car.png",
+            caption: "Sports Car Project: 3D-printed multi-part miniature vehicle and sectioned Inventor drawing package"
+          }
+        ],
+        metrics: [], // Intentionally empty — Key Engineering Metrics section omitted
+        overview: "Curated selection of multi-part parametric CAD assemblies, ANSI-style engineering drawing packets, structural load tests, and 3D-printed mechanical prototypes built in Autodesk Inventor to practice drafting standards, tolerancing, and CAD-to-hardware fabrication.",
+        contributions: [
+          "Shaft Coupler Assembly: Modeled a 5-component mechanical shaft coupling (couplers, slotted spacer, keyed shafts, keys, and hex socket set screws) and produced a 7-sheet drawing package with exploded views, bills of materials, section views, and thread callouts.",
+          "Truss Bridge Design & Load Testing: Modeled a multi-member structural truss bridge in Inventor, simulated vertical deflection under center loading, and physically built and load-tested the balsa structure to observe real-world failure behavior.",
+          "3D-Printed Enclosures & Assemblies (TARDIS & Sports Car): Designed interlocking multi-part assemblies with recessed exterior features, fit clearances, and full orthographic/sectioned drawings, then fabricated physical prototypes via FDM 3D printing."
+        ],
+        skills: ["Autodesk Inventor", "2D Technical Drafting", "Section & Exploded Views", "Bills of Materials (BOM)", "FDM 3D Printing", "Structural Load Testing"]
+      }
+    ];
+
+    // ==================== STATE ====================
+    let currentFilter = 'all';
+    let activeProject = null;
+    let activeGalleryIndex = 0;
+
+    // Lightbox zoom/pan state
+    let lbScale = 1;
+    let lbTranslateX = 0;
+    let lbTranslateY = 0;
+    let lbIsDragging = false;
+    let lbStartX = 0;
+    let lbStartY = 0;
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const projectModal = document.getElementById('projectModal');
+    const imageLightbox = document.getElementById('imageLightbox');
+
+    // ==================== SMART IMAGE FALLBACK (.jpg <-> .png -> Blueprint) ====================
+    function createBlueprintFallbackHTML(expectedPath) {
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center blueprint-grid bg-slate-100 dark:bg-slate-900/90 text-slate-500 dark:text-slate-400 select-none">
+          <svg class="w-9 h-9 mb-2 text-aggie/60 dark:text-aggie-accent/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="text-[11px] font-mono uppercase tracking-wider font-semibold text-aggie dark:text-aggie-accent">Image Pending</span>
+          <code class="mt-1 px-2 py-0.5 rounded bg-white/80 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-700 dark:text-slate-300 break-all">
+            ${expectedPath}
+          </code>
+        </div>
+      `;
+    }
+
+    /**
+     * Automatically retries alternate extension (.jpg <-> .png) once before
+     * rendering the blueprint placeholder.
+     */
+    function handleSmartImageError(imgEl, originalPath) {
+      if (!imgEl.dataset.retriedAlt) {
+        imgEl.dataset.retriedAlt = 'true';
+        if (originalPath.toLowerCase().endsWith('.jpg')) {
+          imgEl.src = originalPath.slice(0, -4) + '.png';
+          return;
+        } else if (originalPath.toLowerCase().endsWith('.png')) {
+          imgEl.src = originalPath.slice(0, -4) + '.jpg';
+          return;
+        }
+      }
+      const parent = imgEl.parentElement;
+      if (parent) {
+        parent.innerHTML = createBlueprintFallbackHTML(originalPath);
+      }
+    }
+
+    // ==================== LIGHT / DARK THEME TOGGLE ====================
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    }
+
+    const savedTheme = localStorage.getItem('lylaac-portfolio-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+      localStorage.setItem('lylaac-portfolio-theme', isDark ? 'dark' : 'light');
+    });
+
+    // ==================== MOBILE MENU ====================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ==================== RENDER PROJECT CARDS ====================
+    function updateCounts() {
+      const ongoingCount = PROJECTS.filter(p => p.status === 'ongoing').length;
+      const completedCount = PROJECTS.filter(p => p.status === 'completed').length;
+      document.getElementById('count-all').textContent = `(${PROJECTS.length})`;
+      document.getElementById('count-ongoing').textContent = `(${ongoingCount})`;
+      document.getElementById('count-completed').textContent = `(${completedCount})`;
+    }
+
+    function getStatusBadgeHTML(status) {
+      if (status === 'ongoing') {
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+            Ongoing
+          </span>
+        `;
+      }
+      return `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Completed
+        </span>
+      `;
+    }
+
+    function renderProjects() {
+      const filtered = currentFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.status === currentFilter);
+
+      projectsGrid.innerHTML = filtered.map(project => {
+        const hasVideo = project.videos && project.videos.length > 0;
+        const hasReports = project.reports && project.reports.length > 0;
+
+        return `
+          <article
+            class="group flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg hover:border-aggie/40 dark:hover:border-aggie-accent/50 transition-all cursor-pointer"
+            data-project-id="${project.id}"
+            tabindex="0"
+            role="button"
+            aria-label="Open details for ${project.title}"
+          >
+            <div>
+              <!-- Cover Image -->
+              <div class="relative h-48 w-full overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+                <img
+                  src="${project.coverImage}"
+                  alt="${project.title}"
+                  class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  onerror="handleSmartImageError(this, '${project.coverImage}')"
+                />
+                <div class="absolute top-3 left-3">
+                  ${getStatusBadgeHTML(project.status)}
+                </div>
+                <div class="absolute top-3 right-3 flex items-center gap-1">
+                  ${hasVideo ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-900/80 text-white backdrop-blur-sm">Video</span>` : ''}
+                  ${hasReports ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-aggie/90 dark:bg-aggie-accent/90 text-white backdrop-blur-sm">PDF</span>` : ''}
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+                  <span class="truncate">${project.organization}</span>
+                  <span class="shrink-0">${project.date}</span>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-aggie dark:group-hover:text-aggie-accent transition-colors leading-snug">
+                  ${project.title}
+                </h3>
+
+                <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ${project.summary}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-5 pb-5 pt-2 flex flex-col gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.skills.slice(0, 3).map(skill => `
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    ${skill}
+                  </span>
+                `).join('')}
+              </div>
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-aggie dark:text-aggie-accent">
+                <span>View Technical Details &rarr;</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#projectsGrid article').forEach(card => {
+        const openFn = () => openProjectModal(card.dataset.projectId);
+        card.addEventListener('click', openFn);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openFn();
+          }
+        });
+      });
+    }
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentFilter = tab.dataset.filter;
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-white', 'dark:bg-slate-900', 'text-aggie', 'dark:text-white', 'shadow-sm');
+          t.classList.add('text-slate-600', 'dark:text-slate-300');
+        });
+        tab.classList.add('bg-white', 'dark:bg-slate-900', 'text-aggie', 'dark:text-white', 'shadow-sm');
+        tab.classList.remove('text-slate-600', 'dark:text-slate-300');
+        renderProjects();
+      });
+    });
+
+    // ==================== PROJECT DETAIL MODAL ====================
+    function renderActiveGalleryImage() {
+      if (!activeProject) return;
+      const gallery = activeProject.gallery;
+      const item = gallery[activeGalleryIndex];
+      const container = document.getElementById('modalMainImageContainer');
+
+      container.innerHTML = `
+        <img
+          src="${item.src}"
+          alt="${item.caption}"
+          class="w-full h-full object-contain bg-slate-100 dark:bg-slate-950 cursor-zoom-in"
+          onclick="openLightbox(${activeGalleryIndex})"
+          onerror="handleSmartImageError(this, '${item.src}')"
+        />
+      `;
+      document.getElementById('modalImageCaption').textContent = item.caption;
+      document.getElementById('modalImageCounter').textContent = `${activeGalleryIndex + 1} / ${gallery.length}`;
+
+      // Highlight active thumbnail
+      document.querySelectorAll('#modalThumbnails .gallery-thumb').forEach((btn, idx) => {
+        if (idx === activeGalleryIndex) {
+          btn.classList.add('border-aggie', 'dark:border-aggie-accent', 'ring-2', 'ring-aggie/20');
+          btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'opacity-70');
+        } else {
+          btn.classList.remove('border-aggie', 'dark:border-aggie-accent', 'ring-2', 'ring-aggie/20');
+          btn.classList.add('border-slate-200', 'dark:border-slate-700', 'opacity-70');
+        }
+      });
+    }
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      activeProject = project;
+      activeGalleryIndex = 0;
+
+      // Header
+      document.getElementById('modalBadgeContainer').innerHTML = getStatusBadgeHTML(project.status);
+      document.getElementById('modalDate').textContent = project.date;
+      document.getElementById('modalOrg').textContent = project.organization;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalRole').textContent = project.role;
+
+      // 1. Gallery & Thumbnails
+      const gallery = project.gallery || [{ src: project.coverImage, caption: project.title }];
+      const prevBtn = document.getElementById('galleryPrevBtn');
+      const nextBtn = document.getElementById('galleryNextBtn');
+      const thumbContainer = document.getElementById('modalThumbnails');
+
+      if (gallery.length > 1) {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        thumbContainer.classList.remove('hidden');
+        thumbContainer.innerHTML = gallery.map((item, idx) => `
+          <button
+            type="button"
+            data-gallery-idx="${idx}"
+            class="gallery-thumb relative w-24 h-16 shrink-0 rounded-lg overflow-hidden border-2 transition-all"
+            title="${item.caption}"
+          >
+            <img
+              src="${item.src}"
+              alt="${item.caption}"
+              class="w-full h-full object-cover"
+              onerror="handleSmartImageError(this, '${item.src}')"
+            />
+          </button>
+        `).join('');
+
+        thumbContainer.querySelectorAll('.gallery-thumb').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeGalleryIndex = Number(btn.dataset.galleryIdx);
+            renderActiveGalleryImage();
+          });
+        });
+      } else {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbContainer.classList.add('hidden');
+        thumbContainer.innerHTML = '';
+      }
+      renderActiveGalleryImage();
+
+      // 2. YouTube Video Embed & Switcher
+      const videoSection = document.getElementById('modalVideoSection');
+      const videoTabs = document.getElementById('modalVideoTabs');
+      const videoIframe = document.getElementById('modalVideoIframe');
+      const videoCaption = document.getElementById('modalVideoCaption');
+      const videoExtLink = document.getElementById('modalVideoExternalLink');
+
+      function loadVideo(videoObj) {
+        videoIframe.src = `https://www.youtube.com/embed/${videoObj.youtubeId}?rel=0`;
+        videoCaption.textContent = videoObj.caption || videoObj.title;
+        videoExtLink.href = `https://youtu.be/${videoObj.youtubeId}`;
+      }
+
+      if (project.videos && project.videos.length > 0) {
+        videoSection.classList.remove('hidden');
+        loadVideo(project.videos[0]);
+
+        if (project.videos.length > 1) {
+          videoTabs.innerHTML = project.videos.map((v, i) => `
+            <button
+              type="button"
+              data-video-idx="${i}"
+              class="video-tab px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${i === 0 ? 'bg-aggie dark:bg-aggie-accent text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}"
+            >
+              ${v.title}
+            </button>
+          `).join('');
+
+          videoTabs.querySelectorAll('.video-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+              const idx = Number(tab.dataset.videoIdx);
+              loadVideo(project.videos[idx]);
+              videoTabs.querySelectorAll('.video-tab').forEach(t => {
+                t.classList.remove('bg-aggie', 'dark:bg-aggie-accent', 'text-white');
+                t.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+              });
+              tab.classList.add('bg-aggie', 'dark:bg-aggie-accent', 'text-white');
+              tab.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+            });
+          });
+        } else {
+          videoTabs.innerHTML = `<span class="text-xs font-mono text-slate-500 dark:text-slate-400">${project.videos[0].title}</span>`;
+        }
+      } else {
+        videoSection.classList.add('hidden');
+        videoIframe.src = '';
+        videoTabs.innerHTML = '';
+      }
+
+      // 3. Key Engineering Metrics (Dynamically omitted when empty)
+      const metricsSection = document.getElementById('modalMetricsSection');
+      const metricsGrid = document.getElementById('modalMetricsGrid');
+      if (project.metrics && project.metrics.length > 0) {
+        metricsSection.classList.remove('hidden');
+        metricsGrid.innerHTML = project.metrics.map(m => `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div class="font-mono font-bold text-sm sm:text-base text-aggie dark:text-aggie-accent">${m.value}</div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-tight">${m.label}</div>
+          </div>
+        `).join('');
+      } else {
+        metricsSection.classList.add('hidden');
+        metricsGrid.innerHTML = '';
+      }
+
+      // 4. Overview
+      document.getElementById('modalOverview').textContent = project.overview;
+
+      // 5. My Role & Technical Contributions
+      document.getElementById('modalContributions').innerHTML = project.contributions.map(c => `
+        <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <span class="mt-2 w-1.5 h-1.5 rounded-full bg-aggie dark:bg-aggie-accent shrink-0"></span>
+          <span>${c}</span>
+        </li>
+      `).join('');
+
+      // 6. Deliverables & Reports
+      const reportsSection = document.getElementById('modalReportsSection');
+      const reportsContainer = document.getElementById('modalReportsContainer');
+      if (project.reports && project.reports.length > 0) {
+        reportsSection.classList.remove('hidden');
+        reportsContainer.innerHTML = project.reports.map(r => `
+          <a
+            href="${r.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-aggie dark:hover:bg-aggie-accent transition-colors border border-slate-700"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            ${r.label}
+          </a>
+        `).join('');
+      } else {
+        reportsSection.classList.add('hidden');
+        reportsContainer.innerHTML = '';
+      }
+
+      // 7. Skills
+      document.getElementById('modalSkills').innerHTML = project.skills.map(s => `
+        <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+          ${s}
+        </span>
+      `).join('');
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+      document.getElementById('modalVideoIframe').src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('galleryPrevBtn').addEventListener('click', () => {
+      if (!activeProject) return;
+      const len = activeProject.gallery.length;
+      activeGalleryIndex = (activeGalleryIndex - 1 + len) % len;
+      renderActiveGalleryImage();
+    });
+
+    document.getElementById('galleryNextBtn').addEventListener('click', () => {
+      if (!activeProject) return;
+      const len = activeProject.gallery.length;
+      activeGalleryIndex = (activeGalleryIndex + 1) % len;
+      renderActiveGalleryImage();
+    });
+
+    document.getElementById('openLightboxBtn').addEventListener('click', () => {
+      openLightbox(activeGalleryIndex);
+    });
+
+    document.getElementById('closeProjectModalBtn').addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    // ==================== INTERACTIVE IMAGE ZOOM LIGHTBOX ====================
+    const lightboxStage = document.getElementById('lightboxStage');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lbZoomPercent = document.getElementById('lbZoomPercent');
+    const lbPrevBtn = document.getElementById('lbPrevBtn');
+    const lbNextBtn = document.getElementById('lbNextBtn');
+
+    function updateLightboxTransform() {
+      if (lbScale <= 1) {
+        lbTranslateX = 0;
+        lbTranslateY = 0;
+      }
+      lightboxImg.style.transform = `translate(${lbTranslateX}px, ${lbTranslateY}px) scale(${lbScale})`;
+      lbZoomPercent.textContent = `${Math.round(lbScale * 100)}%`;
+
+      // Update cursor classes
+      lightboxStage.classList.remove('cursor-zoom-in', 'cursor-grab', 'cursor-grabbing');
+      if (lbScale > 1) {
+        lightboxStage.classList.add(lbIsDragging ? 'cursor-grabbing' : 'cursor-grab');
+      } else {
+        lightboxStage.classList.add('cursor-zoom-in');
+      }
+    }
+
+    function setLightboxZoom(newScale) {
+      lbScale = Math.min(4, Math.max(0.5, newScale));
+      updateLightboxTransform();
+    }
+
+    function loadLightboxImage() {
+      if (!activeProject) return;
+      const gallery = activeProject.gallery;
+      const item = gallery[activeGalleryIndex];
+
+      lbScale = 1;
+      lbTranslateX = 0;
+      lbTranslateY = 0;
+      lightboxImg.dataset.retriedAlt = '';
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.caption;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lightboxCounter').textContent = `${activeGalleryIndex + 1} / ${gallery.length}`;
+
+      if (gallery.length > 1) {
+        lbPrevBtn.classList.remove('hidden');
+        lbNextBtn.classList.remove('hidden');
+      } else {
+        lbPrevBtn.classList.add('hidden');
+        lbNextBtn.classList.add('hidden');
+      }
+      updateLightboxTransform();
+      renderActiveGalleryImage(); // Keep underlying modal gallery in sync
+    }
+
+    lightboxImg.addEventListener('error', () => {
+      if (!activeProject) return;
+      const orig = activeProject.gallery[activeGalleryIndex].src;
+      if (!lightboxImg.dataset.retriedAlt) {
+        lightboxImg.dataset.retriedAlt = 'true';
+        if (orig.toLowerCase().endsWith('.jpg')) {
+          lightboxImg.src = orig.slice(0, -4) + '.png';
+        } else if (orig.toLowerCase().endsWith('.png')) {
+          lightboxImg.src = orig.slice(0, -4) + '.jpg';
+        }
+      }
+    });
+
+    function openLightbox(index) {
+      if (!activeProject) return;
+      activeGalleryIndex = index;
+      loadLightboxImage();
+      imageLightbox.classList.remove('hidden');
+      imageLightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      imageLightbox.classList.add('hidden');
+      imageLightbox.classList.remove('flex');
+      lbIsDragging = false;
+    }
+
+    // Lightbox Buttons
+    document.getElementById('lbZoomInBtn').addEventListener('click', () => setLightboxZoom(lbScale + 0.25));
+    document.getElementById('lbZoomOutBtn').addEventListener('click', () => setLightboxZoom(lbScale - 0.25));
+    document.getElementById('lbResetBtn').addEventListener('click', () => {
+      lbScale = 1;
+      lbTranslateX = 0;
+      lbTranslateY = 0;
+      updateLightboxTransform();
+    });
+    document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+
+    lbPrevBtn.addEventListener('click', () => {
+      if (!activeProject) return;
+      const len = activeProject.gallery.length;
+      activeGalleryIndex = (activeGalleryIndex - 1 + len) % len;
+      loadLightboxImage();
+    });
+
+    lbNextBtn.addEventListener('click', () => {
+      if (!activeProject) return;
+      const len = activeProject.gallery.length;
+      activeGalleryIndex = (activeGalleryIndex + 1) % len;
+      loadLightboxImage();
+    });
+
+    // Wheel Zoom (50% to 400%)
+    lightboxStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      setLightboxZoom(lbScale + delta);
+    }, { passive: false });
+
+    // Double-Click Toggle (100% <-> 225%)
+    lightboxStage.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      if (lbScale > 1.05) {
+        lbScale = 1;
+        lbTranslateX = 0;
+        lbTranslateY = 0;
+      } else {
+        lbScale = 2.25;
+      }
+      updateLightboxTransform();
+    });
+
+    // Mouse Drag Panning
+    lightboxStage.addEventListener('mousedown', (e) => {
+      if (lbScale <= 1) return;
+      lbIsDragging = true;
+      lbStartX = e.clientX - lbTranslateX;
+      lbStartY = e.clientY - lbTranslateY;
+      lightboxImg.style.transition = 'none';
+      updateLightboxTransform();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!lbIsDragging) return;
+      lbTranslateX = e.clientX - lbStartX;
+      lbTranslateY = e.clientY - lbStartY;
+      updateLightboxTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!lbIsDragging) return;
+      lbIsDragging = false;
+      lightboxImg.style.transition = '';
+      updateLightboxTransform();
+    });
+
+    // Touch Drag Panning
+    lightboxStage.addEventListener('touchstart', (e) => {
+      if (lbScale <= 1 || e.touches.length !== 1) return;
+      lbIsDragging = true;
+      lbStartX = e.touches[0].clientX - lbTranslateX;
+      lbStartY = e.touches[0].clientY - lbTranslateY;
+      lightboxImg.style.transition = 'none';
+    }, { passive: true });
+
+    lightboxStage.addEventListener('touchmove', (e) => {
+      if (!lbIsDragging || e.touches.length !== 1) return;
+      e.preventDefault();
+      lbTranslateX = e.touches[0].clientX - lbStartX;
+      lbTranslateY = e.touches[0].clientY - lbStartY;
+      updateLightboxTransform();
+    }, { passive: false });
+
+    lightboxStage.addEventListener('touchend', () => {
+      lbIsDragging = false;
+      lightboxImg.style.transition = '';
+    });
+
+    // Global Keyboard Accessibility (Escape closes lightbox first, then modal)
+    document.addEventListener('keydown', (e) => {
+      const isLightboxOpen = !imageLightbox.classList.contains('hidden');
+      const isModalOpen = !projectModal.classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (isLightboxOpen) {
+          closeLightbox();
+        } else if (isModalOpen) {
+          closeProjectModal();
+        }
+      } else if (isLightboxOpen && activeProject && activeProject.gallery.length > 1) {
+        if (e.key === 'ArrowLeft') {
+          activeGalleryIndex = (activeGalleryIndex - 1 + activeProject.gallery.length) % activeProject.gallery.length;
+          loadLightboxImage();
+        } else if (e.key === 'ArrowRight') {
+          activeGalleryIndex = (activeGalleryIndex + 1) % activeProject.gallery.length;
+          loadLightboxImage();
+        }
+      }
+    });
+
+    // ==================== INITIALIZE ====================
+    updateCounts();
+    renderProjects();
+  </script>
+</body>
+</html>
